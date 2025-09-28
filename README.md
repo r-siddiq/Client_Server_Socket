@@ -23,8 +23,6 @@ This repository contains a simple **UDP client/server** application implemented 
 
 Below are the key directories and files expected for both versions.
 
-## Repository layout
-
 ```
 Client_Server_Socket/
   README.md                              ← this file
