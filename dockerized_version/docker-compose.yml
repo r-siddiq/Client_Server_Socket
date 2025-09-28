@@ -1,0 +1,33 @@
+services:
+  server:
+    build: ./server
+    container_name: socket_server
+    environment:
+      - HOST=0.0.0.0
+      - PORT=12345
+    networks:
+      labnet:
+        ipv4_address: 10.0.0.2
+    ports:
+      - "12345:12345/udp"
+
+  client:
+    build: ./client
+    container_name: socket_client
+    depends_on:
+      - server
+    environment:
+      - HOST=server
+      - PORT=12345
+    networks:
+      labnet:
+        ipv4_address: 10.0.0.3
+    stdin_open: true
+    tty: true
+
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24
